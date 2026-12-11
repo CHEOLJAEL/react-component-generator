@@ -274,6 +274,34 @@ body {
   padding-inline: 7px;
 }
 
+.prompt-history {
+  margin-top: 16px;
+  padding-top: 12px;
+  border-top: 1px dashed var(--line);
+}
+
+.prompt-history summary {
+  color: var(--muted);
+  cursor: pointer;
+  font-size: 0.78rem;
+  font-weight: 700;
+}
+
+.prompt-history ul {
+  display: grid;
+  gap: 8px;
+  max-height: 12rem;
+  padding: 8px 4px 4px;
+  overflow: auto;
+  list-style: none;
+}
+
+.prompt-history button {
+  width: 100%;
+  overflow-wrap: anywhere;
+  text-align: start;
+}
+
 .settings-body {
   display: grid;
   gap: 15px;

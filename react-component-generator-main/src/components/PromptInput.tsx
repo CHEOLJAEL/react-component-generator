@@ -4,6 +4,7 @@ import { MAX_PROMPT_LENGTH, validatePromptLength } from '../utils/promptLength';
 interface PromptInputProps {
   onGenerate: (prompt: string) => void;
   isLoading: boolean;
+  history?: string[];
 }
 
 const EXAMPLES = [
@@ -15,7 +16,7 @@ const EXAMPLES = [
   { label: '고객 상세', prompt: '테이블 행 상세보기 패널. 선택한 고객의 기본 정보와 최근 활동 표시' },
 ];
 
-export function PromptInput({ onGenerate, isLoading }: PromptInputProps) {
+export function PromptInput({ onGenerate, isLoading, history = [] }: PromptInputProps) {
   const [prompt, setPrompt] = useState('');
   const lengthHintId = useId();
   const lengthErrorId = `${lengthHintId}-error`;
@@ -85,6 +86,20 @@ export function PromptInput({ onGenerate, isLoading }: PromptInputProps) {
             </button>
           ))}
         </div>
+        {history.length > 0 && (
+          <details className="prompt-history">
+            <summary>프롬프트 히스토리</summary>
+            <ul>
+              {history.map((entry) => (
+                <li key={entry}>
+                  <button type="button" className="retro-button" onClick={() => setPrompt(entry)}>
+                    {entry}
+                  </button>
+                </li>
+              ))}
+            </ul>
+          </details>
+        )}
       </div>
     </>
   );
